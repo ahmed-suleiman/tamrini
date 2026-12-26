@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d2126">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="تمريني">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="icon" href="icons/192.png">
+<title>برنامج علوي سفلي آمن للظهر</title>
+<meta name="claude:search" content="برنامج تمارين أسبوعي من أربعة أيام بنظام علوي وسفلي، معدّل ليكون آمنًا للظهر. لكل تمرين رسم توضيحي يبيّن وضع البداية والنهاية واتجاه الحركة، مع خطوات الأداء والخيار المقترح من خيارين، وعدد المجموعات. يشمل حساب المجموعات الأسبوعية لكل عضلة، الإحماء، والتغذية لخسارة الوزن. يشبه بطاقة برنامج نادٍ رياضي أو دليل تمارين مصوّر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#16181b,#eceef0);--mute:light-dark(#5b6168,#a3a9b0);--line:light-dark(#e3e5e8,#2a2e33);--card:light-dark(#f4f5f6,#1a1d21);--hero:#1d2126;--up:#c8102e;--lo:#1f7a3a;--bad:#c8102e;--ok:light-dark(#1f7a3a,#4cc27a);--gh:light-dark(#c4c9cf,#4b5158);--eq:light-dark(#9097a0,#646b73);--arw:#e26a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cairo,"IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+header{background:var(--hero);color:#f2f3f4}
+header h1{font-size:clamp(32px,5.5vw,50px);font-weight:900}
+header p.lead{max-width:64ch;color:#c9cdd2;margin:12px 0 0}
+.verdict{display:inline-block;margin-top:18px;background:#fff;color:#16181b;border-radius:6px;padding:8px 14px;font-weight:600}
+.verdict b{color:var(--lo)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:30px}
+.day{border-radius:8px;padding:12px 6px;text-align:center;background:#2a2f36;color:#9aa1a9;font-size:14px}
+.day b{display:block;font-family:Cairo;font-size:clamp(14px,2.2vw,19px);color:#f2f3f4}
+.day.u{background:var(--up);color:#ffe3e7}.day.l{background:var(--lo);color:#dcf3e3}
+.day small{display:block;font-size:13px;margin-top:2px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.nav a{color:#f2f3f4;border:1px solid #4a5058;border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px}
+.nav a:hover,.nav a:focus-visible{background:#f2f3f4;color:#16181b;outline:none}
+.key{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute);margin-top:10px}
+.key svg{width:110px;height:auto}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.t-ok{background:light-dark(#e3f3e8,#173323);color:var(--ok)}
+.t-w{background:light-dark(#fdeedd,#3a2610);color:light-dark(#a35200,#ffb065)}
+.t-x{background:light-dark(#fde3e6,#3d1419);color:light-dark(#b00e28,#ff8a98)}
+.t-n{background:light-dark(#e2ecfb,#14233a);color:light-dark(#1d5fbf,#7fb0ff)}
+.t-g{background:var(--ink);color:var(--bg)}
+.pb.g{border-color:var(--ink);color:var(--ink);font-weight:600}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,540px),1fr));gap:22px;margin-top:22px}
+.plan{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.plan h3{padding:14px 18px;color:#fff;font-size:22px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.plan h3 span{font-size:15px;font-weight:500;opacity:.85}
+.plan.u h3{background:var(--up)}.plan.l h3{background:var(--lo)}
+.ex{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;padding:14px 18px;border-top:1px solid var(--line)}
+.ex:first-of-type{border-top:0}
+.fg{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.fig{width:100%;height:auto;display:block;background:var(--card);border-radius:8px;border:1px solid var(--line)}
+.fig polyline{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:8}
+.fig .a polyline{stroke:var(--gh)}.fig .a circle{fill:var(--gh)}
+.fig .b polyline{stroke:var(--ink)}.fig .b circle{fill:var(--ink)}
+.fig .hl polyline{stroke:var(--up)}
+.fig .eq{stroke:var(--eq);fill:none;stroke-linecap:round}
+.fig .eqa{stroke:var(--gh);fill:none;stroke-linecap:round}
+.fig .cb{stroke:var(--eq);stroke-width:1.5;stroke-dasharray:3 2}
+.fig .gr{stroke:var(--line);stroke-width:2}
+.fig .db{fill:var(--eq);stroke:var(--card);stroke-width:1.5}
+.fig .tb{fill:var(--ink)}
+.fig .hd{stroke:var(--card);stroke-width:2}
+.fig .ar{stroke:var(--arw);stroke-width:3;fill:none;marker-end:url(#ah)}
+.fig .gd{stroke:var(--arw);stroke-width:2;stroke-dasharray:5 4}
+.fig text{font:600 11px "IBM Plex Sans Arabic",sans-serif;fill:var(--mute)}
+.pb{background:none;border:1px solid var(--line);border-radius:6px;color:var(--mute);font:inherit;font-size:13px;padding:6px;cursor:zoom-in;min-height:36px}
+.pb:hover,.pb:focus-visible{border-color:var(--ink);color:var(--ink);outline:none}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px}
+.n{font-weight:700;font-size:17.5px;font-family:Cairo,sans-serif}
+.n s{color:var(--mute);font-weight:500;font-size:14px}
+.s{margin-inline-start:auto;font-family:Cairo,sans-serif;font-weight:700;white-space:nowrap;font-size:17px}
+.s small{font-size:13px;font-weight:500;color:var(--mute);margin-inline-start:4px}
+.en{color:var(--mute);font-size:14px;direction:ltr;unicode-bidi:isolate;text-align:right}
+.op{margin:6px 0 0;font-size:14.5px;background:var(--card);border-radius:6px;padding:6px 10px}
+.op b{color:var(--lo)}
+.st{margin:8px 0 0;padding-inline-start:20px;font-size:15px}
+.st li{margin-bottom:2px}
+.note{margin:6px 0 0;font-size:14.5px;color:var(--mute)}
+.note b{color:var(--ink)}
+.vid{display:inline-block;margin-top:6px;font-size:14px;color:var(--up);font-weight:600}
+.lg{margin-top:10px;border:1px solid var(--line);border-radius:8px}
+.lg summary{cursor:pointer;padding:9px 12px;min-height:44px;font-size:15px;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;list-style:none}
+.lg summary::-webkit-details-marker{display:none}
+.lg summary b{font-family:Cairo,sans-serif}
+.lg summary .go{margin-inline-start:auto;font-weight:600;font-size:14px;border:1px solid var(--ink);border-radius:6px;padding:4px 14px}
+.lg[open] summary .go{opacity:.55}
+.lg summary:focus-visible,.lg button:focus-visible,.lg input:focus-visible,.lg select:focus-visible,.bk button:focus-visible{outline:2px solid var(--arw);outline-offset:2px}
+.lg form{padding:4px 12px 12px;display:grid;gap:10px}
+.lg .rw{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.lg label{font-size:13px;color:var(--mute);display:grid;gap:3px}
+.lg input:not([type=checkbox]),.lg select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--eq);border-radius:6px;padding:7px 8px;min-height:44px}
+.lg .w{width:92px}.lg .rp{width:62px;text-align:center}
+.lg .sv{font:inherit;font-weight:600;background:var(--ink);color:var(--bg);border:0;border-radius:6px;min-height:44px;padding:8px 22px;cursor:pointer}
+.lg .ht,.lg .er{font-size:13px;color:var(--mute);margin:0}.lg .er{color:light-dark(#b00e28,#ff8a98)}.lg .er:empty{display:none}
+.lg .ad{margin:0 12px 10px;padding:8px 10px;border-radius:6px;font-size:14.5px}
+.lg .pn{display:flex;gap:8px;align-items:center;padding:0 12px 10px;font-size:14.5px;color:var(--ink);min-height:36px}.lg .pn input{width:20px;height:20px}
+.lg table{width:100%;border-collapse:collapse;font-size:14px}.lg td{border-top:1px solid var(--line);padding:4px 12px}
+.lg td:last-child{text-align:end}.lg td button{font:inherit;font-size:13px;color:var(--mute);background:none;border:0;min-height:36px;cursor:pointer;text-decoration:underline}
+.bk{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;margin-top:14px;font-size:14.5px;background:var(--card);border-radius:8px;padding:10px 14px}
+.bk button{font:inherit;font-size:14px;color:var(--ink);background:none;border:1px solid var(--eq);border-radius:6px;min-height:38px;padding:4px 12px;cursor:pointer}
+.bk span{flex:1 1 260px}
+.tabs{display:none}
+@media screen and (max-width:760px){
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(8px + env(safe-area-inset-top)) 0 8px;margin-top:12px}
+.tabs button{font:700 15px/1.2 Cairo,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:48px;padding:4px 2px;cursor:pointer}
+.tabs small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
+.tabs button[aria-pressed=true]{background:var(--lo);border-color:var(--lo);color:#fff}.tabs button.u[aria-pressed=true]{background:var(--up);border-color:var(--up)}
+.tabs button[aria-pressed=true] small{color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--arw);outline-offset:2px}
+.days{margin-top:8px}.plan.off{display:none}}
+@media print{.lg,.bk,.tabs{display:none}}
+@media(max-width:600px){.ex{grid-template-columns:minmax(0,1fr)}.fg{max-width:340px}}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,900px)}dialog::backdrop{background:#000c}dialog img{width:auto;min-width:min(260px,80vw);max-width:100%;max-height:82vh;margin:auto;border-radius:8px;display:block}dialog p{color:#fff;text-align:center;margin:8px 0 0}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:900}
+h2+p{color:var(--mute);margin:6px 0 0;max-width:72ch}
+.alt{background:var(--card)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:22px}
+.pc.p4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.box h3{font-size:19px;margin-bottom:8px}
+.box ul,.box ol{margin:0;padding-inline-start:20px}
+.box li{margin-bottom:6px}
+.big{font-family:Cairo;font-size:34px;font-weight:900;line-height:1.1;color:var(--up)}
+.vol{display:grid;gap:8px;margin-top:22px;max-width:860px}
+.vr{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:15px}
+.vr .tr{position:relative;height:22px;background:var(--card);border-radius:4px;overflow:hidden}
+.vr .tz{position:absolute;inset-block:0;inset-inline-start:calc(8/14*100%);width:calc(4/14*100%);background:light-dark(#e3f3e8,#173323)}
+.vr .br{position:absolute;inset-block:4px;inset-inline-start:0;border-radius:3px;background:var(--ink)}
+.vr .br.lo{background:var(--eq)}
+.vr b{font-family:Cairo;text-align:center}
+.vk{font-size:14px;color:var(--mute);margin-top:10px}
+.vk i{display:inline-block;width:22px;height:12px;background:light-dark(#e3f3e8,#173323);vertical-align:middle;border-radius:2px;margin-inline-end:4px}
+.stop{border-inline-start:5px solid var(--bad);background:light-dark(#fff5f6,#24151a);padding:18px 20px;border-radius:6px;margin-top:22px}
+.stop h3{color:light-dark(#b00e28,#ff8a98);font-size:20px;margin-bottom:6px}
+.pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:18px}
+.pc div{border-top:3px solid var(--ink);padding-top:10px}
+.pc b{font-family:Cairo;font-size:18px;display:block}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:560px){.week{gap:4px}.day{padding:10px 2px}.day small{display:none}.vr{grid-template-columns:6.5em minmax(0,1fr) 2em;font-size:14px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#e26a00"/></marker></defs></svg>
+<header class="band">
+ <div class="in">
+  <h1>برنامج علوي / سفلي 4 أيام<br>معدّل لانزلاق <bdi dir="ltr">L4–L5</bdi></h1>
+  <p class="lead">كل شريحة في البرنامج الأصلي تعطيك خيارين لنفس التمرين، تختار واحدًا منهما. هنا اخترت لك الخيار الأنسب لظهرك في كل تمرين، وخصّصت 14 تمرينًا على 9 أجهزة صوّرتها في ناديك، واستبدلت التمارين التي تضغط على الفقرات، وأضفت تمرينًا للفخذ الأمامي حتى يكتمل الحجم الأسبوعي.</p>
+  <div class="verdict">الحكم: <b>نظام جيد وكافٍ</b> لخسارة الدهون مع بناء العضل، بعد التعديلات</div>
+  <div class="week">
+   <div class="day u"><b>الاثنين</b>علوي أ<small>+ مشي 15 د</small></div>
+   <div class="day l"><b>الثلاثاء</b>سفلي أ<small>+ مشي 15 د</small></div>
+   <div class="day"><b>الأربعاء</b>مشي<small>30–45 د</small></div>
+   <div class="day"><b>الخميس</b>راحة<small>مشي خفيف</small></div>
+   <div class="day u"><b>الجمعة</b>علوي ب<small>+ مشي 15 د</small></div>
+   <div class="day l"><b>السبت</b>سفلي ب<small>+ مشي 15 د</small></div>
+   <div class="day"><b>الأحد</b>مشي<small>30–45 د</small></div>
+  </div>
+  <nav class="nav"><a href="#days">التمارين</a><a href="#volume">هل هي كافية؟</a><a href="#prog">خطة 8 أسابيع</a><a href="#warm">الإحماء</a><a href="#loss">خسارة الوزن</a><a href="#back">قواعد الظهر</a></nav>
+ </div>
+</header>
+
+<section class="band" id="days">
+ <div class="in">
+  <h2>التمارين يومًا بيوم</h2>
+  <p>في كل رسم: <b>الرمادي الفاتح</b> وضع البداية، <b>الغامق</b> وضع النهاية، و<b style="color:#e26a00">السهم البرتقالي</b> اتجاه الحركة، و<b style="color:var(--up)">الأحمر</b> العضلة اللي تشتغل. توقف قبل الفشل بتكرار أو اثنين، وفي ضغط الأرجل بتكرارين أو ثلاثة.</p>
+  <div class="key"><span class="tag t-ok">كما هو</span><span class="tag t-w">بحذر</span><span class="tag t-x">مستبدَل</span><span class="tag t-n">مضاف</span><span class="tag t-g">في ناديك</span><span>= جهاز صوّرته أنت، والخطوات مكتوبة له</span></div>
+  <div class="bk"><span id="bkm" role="status"></span><button type="button" id="bks">حفظ نسخة</button><button type="button" id="bkr">استرجاع نسخة</button><input type="file" id="bkf" accept=".json,application/json" hidden></div>
+  <div class="tabs" id="tabs" role="group" aria-label="اختر يوم التمرين"></div>
+  <div class="days" id="plans"></div>
+ </div>
+</section>
+
+<section class="band alt" id="volume">
+ <div class="in">
+  <h2>نعم، التمارين كافية: 8–10 مجموعات أسبوعيًا للعضلات الكبيرة</h2>
+  <p>الأرقام الصغيرة في الشرائح (2 صدر، 2 ظهر، 3 رجل…) هي <b>عدد التمارين</b> لكل عضلة، وليست عدد المجموعات. بالمجموعات المكتوبة هنا يصل الصدر والظهر والفخذ إلى المدى الذي تبني فيه العضلات جيدًا، وهذا كافٍ تمامًا مع عجز في السعرات. الحصة تأخذ 50–60 دقيقة.</p>
+  <div class="vol" id="vol"></div>
+  <div class="vk"><i></i>المدى المثالي 8–12 مجموعة أسبوعيًا. الأعمدة الرمادية عضلات صغيرة تشتغل أيضًا بشكل غير مباشر (البايسبس مع التجديف، الترايسبس مع الضغط، الأرداف مع ضغط الأرجل).</div>
+  <div class="pc">
+   <div><b>ما رفعته</b>التمارين الأساسية من 2 إلى 3 مجموعات، وضغط الأرجل يوم السبت 3 بوزن أخف، والرفرفة الجانبية يوم الجمعة إلى 3.</div>
+   <div><b>ما أضفته</b>Leg Extension يوم السبت: الفخذ الأمامي كان عنده 5 مجموعات فقط، وهذا التمرين لا يحمّل الظهر.</div>
+   <div><b>الراحة بين المجموعات</b>دقيقتان في الضغط والسحب والتجديف وضغط الأرجل، و60–90 ثانية في باقي التمارين.</div>
+  </div>
+  <h3 id="prog" style="font-size:24px;margin-top:34px">خطة أول 8 أسابيع: ابدأ أخف مما تستطيع</h3>
+  <div class="pc p4">
+   <div><b>الأسبوع 1–2: تعوّد</b>مجموعتان فقط من كل تمرين، وتوقف وأنت قادر على 3–4 تكرارات إضافية. الهدف ضبط الأجهزة ومعرفة ما يريح ظهرك.</div>
+   <div><b>الأسبوع 3–7: بناء</b>المجموعات الكاملة. زد الوزن 2–5% فقط إذا أكملت أعلى تكرار في حصتين متتاليتين ولم يزد ألم ظهرك في اليوم التالي.</div>
+   <div><b>الأسبوع 8: تخفيف</b>نصف المجموعات وأوزان أخف بحوالي 10%، مع المشي كالمعتاد. يرتاح فيه الظهر والمفاصل.</div>
+   <div><b>بعدها</b>كرّر من الأسبوع 3. إذا كنت بلا ألم وتتعافى جيدًا، زد مجموعة واحدة على الأكتاف والذراعين.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="warm">
+ <div class="in">
+  <h2>الإحماء قبل كل حصة: 8 دقائق تحمي الفقرات</h2>
+  <p>هذه من تمارين ستيوارت ماكغيل لتثبيت الجذع، وهي الأساس في برامج تأهيل الديسك.</p>
+  <div class="grid3">
+   <div class="box"><h3>1. تحريك</h3><ul><li>مشي أو دراجة 5 دقائق</li><li>Cat–Camel: 6 تكرارات بطيئة، مدى صغير بلا ألم</li></ul></div>
+   <div class="box"><h3>2. تثبيت</h3><ul><li>Bird Dog: 6 لكل جهة، ثبات 5 ثوانٍ</li><li>Glute Bridge: 10 تكرارات</li></ul></div>
+   <div class="box"><h3>3. مجموعة تجريبية</h3><ul><li>أول تمرين بوزن خفيف 12–15 تكرار قبل المجموعات الفعلية</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="loss">
+ <div class="in">
+  <h2>الوزن ينزل من المطبخ والمشي، والعضل يُبنى بالحديد</h2>
+  <p>محسوبة بمعادلة Mifflin-St Jeor مع 4 حصص أسبوعيًا ومشي يومي. الأرقام تقريبية: راقب وزنك أسبوعين وعدّل.</p>
+  <div class="grid3">
+   <div class="box"><div class="big">2,000</div><h3>سعرة يوميًا</h3><p>احتياجك للثبات حوالي 2,500 سعرة، فهذا عجز 500 سعرة. المتوقع نزول حوالي نصف كيلو أسبوعيًا، وقد يكون أسرع في أول أسبوعين بسبب السوائل. إذا ثبت الوزن أسبوعين متتاليين، انقص 150 سعرة.</p></div>
+   <div class="box"><div class="big">160 غ</div><h3>بروتين يوميًا</h3><p>4 وجبات × 40 غ تقريبًا. مثال على 40 غ: 150 غ صدر دجاج، أو 5 بيضات مع 100 غ لبنة/زبادي يوناني، أو 170 غ سمك.</p></div>
+   <div class="box"><div class="big">8,000–10,000</div><h3>خطوة يوميًا</h3><p>المشي أفضل كارديو للديسك. امشِ 15–20 د بعد كل حصة، و30–45 د الأربعاء والأحد. إن كنت بعيدًا عن الرقم، زد 1,000 خطوة كل أسبوع. ميل خفيف فقط على السير، وأجّل الجري والقفز.</p></div>
+  </div>
+  <div class="pc">
+   <div><b>بروتين 160 غ</b>640 سعرة (32%)</div>
+   <div><b>دهون 65 غ</b>585 سعرة (29%): زيت زيتون، مكسرات، أفوكادو</div>
+   <div><b>كربوهيدرات 195 غ</b>780 سعرة (39%): رز، شوفان، خبز بر، فواكه، أغلبها حول التمرين</div>
+  </div>
+  <div class="pc">
+   <div><b>قوتك</b>حسب خطة الـ8 أسابيع. ثبات أوزانك وأنت تنزل في الوزن يعني أنك تحافظ على عضلك.</div>
+   <div><b>القياس</b>زن نفسك 3 صباحات في الأسبوع وخذ المتوسط، وقِس الخصر كل أسبوعين. الخصر ينزل أحيانًا والميزان ثابت.</div>
+   <div><b>النوم</b>7–8 ساعات. قلة النوم تأكل العضل وتزيد الجوع.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="back">
+ <div class="in">
+  <h2>قواعد الظهر في كل تمرين</h2>
+  <div class="grid3">
+   <div class="box"><h3>افعل</h3><ul><li>ظهر محايد وملتصق بالمسند في كل تمرين جالس</li><li>شد البطن قبل كل تكرار (كأنك تستعد لضربة)</li><li>اختر الأجهزة والتمارين المسنودة على الصدر</li><li>اترك أول ساعة بعد الاستيقاظ بدون انحناء وتمارين ثقيلة؛ الديسك يكون منتفخًا بالسوائل</li></ul></div>
+   <div class="box"><h3>تجنّب</h3><ul><li>الكرنش والسيت أب وتمارين لف الجذع (Russian twist)</li><li>الديدلفت، Good morning، والسكوات بالبار على الظهر</li><li>التجديف وأنت منحني بدون سند (T-Bar، Barbell row)</li><li>رفع الحوض عن المقعد في ضغط الأرجل</li><li><b>من أجهزة ناديك:</b> Precor Low Row (بلا مسند للصدر)، ووضع الانحناء للكتف الخلفي في Realleader LD-1004، ومكبس الأرجل المائل بالأقراص</li></ul></div>
+   <div class="box"><h3>الألم</h3><ul><li>إحساس شد في العضلة: طبيعي</li><li>ألم في أسفل الظهر يزيد أثناء التمرين: خفف الوزن أو المدى، أو احذف التمرين ذلك اليوم</li><li>ألم ينزل للرجل أو تنميل: أوقف التمرين فورًا</li><li>ألم أشد من المعتاد في اليوم التالي: ارجع لوزن الأسبوع السابق</li></ul></div>
+  </div>
+  <div class="stop">
+   <h3>توقف واذهب للطوارئ فورًا إذا ظهر:</h3>
+   فقدان التحكم بالبول أو البراز، تنميل في منطقة العجان والفخذين من الداخل، أو ضعف متزايد في الرجل أو القدم.
+  </div>
+  <p style="margin-top:18px;color:var(--mute)">هذا البرنامج إرشادي وليس بديلًا عن التشخيص. يُفضّل عرضه على أخصائي علاج طبيعي يعرف حالتك قبل البدء، خصوصًا إذا كان عندك ألم حالي ينزل للرجل. وإن كان عندك سكري أو ضغط أو مشكلة في الكلى، فاسأل طبيبك عن السعرات والبروتين أولًا.</p>
+ </div>
+</section>
+
+<dialog id="zoom"><img alt=""><p></p></dialog>
+<footer class="band"><div class="in">مبني على الشرائح الأصلية (26 صورة) لنظام علوي/سفلي 4 أيام، مع تعديلات لانزلاق غضروفي بين الفقرتين الرابعة والخامسة القطنية. الرسوم التوضيحية مرسومة لهذه الصفحة؛ صور أجهزة ناديك بزر "صورة الجهاز في ناديك".</div></footer>
+
+<script>
+{
+/* ---------- drawing ---------- */
+const T_=42,TH=34,SH=34,UA=24,FA=22,NK=13;
+const dr=a=>[Math.cos(a*Math.PI/180),Math.sin(a*Math.PI/180)];
+const mv=(p,l,a)=>{const v=dr(a);return[p[0]+l*v[0],p[1]+l*v[1]]};
+const ik=(H,A,s)=>{const dx=A[0]-H[0],dy=A[1]-H[1],L=Math.hypot(dx,dy),h=Math.sqrt(Math.max(0,TH*TH-L*L/4)),ux=dx/L,uy=dy/L;return[(H[0]+A[0])/2+s*h*-uy,(H[1]+A[1])/2+s*h*ux]};
+const side=o=>{const H=o.H,S=o.S||mv(H,T_,o.t),u=[S[0]-H[0],S[1]-H[1]],ul=Math.hypot(...u),hd=o.hd||[S[0]+NK*u[0]/ul,S[1]+NK*u[1]/ul];
+ const K=o.K||(o.A?ik(H,o.A,o.s):mv(H,TH,o.th)),A=o.A||mv(K,SH,o.sh),toe=o.toe||mv(A,9,o.ft||0),E=o.E||mv(S,UA,o.ua),W=o.W||mv(E,FA,o.fa);
+ return{S,H,K,A,E,W,hd,L:[[S,H],[H,K,A,toe],[S,E,W],...(o.x||[])]}};
+const f1=n=>(+n).toFixed(1);
+const pl=p=>`<polyline points="${p.map(q=>q.map(f1).join(',')).join(' ')}"/>`;
+const ln=(p,q,w=5,c='eq')=>`<line class="${c}" x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${f1(q[0])}" y2="${f1(q[1])}" stroke-width="${w}"/>`;
+const pad=(p,q,a,o,w=8)=>ln(mv(p,o,a),mv(q,o,a),w);
+const ci=(p,r,c)=>`<circle class="${c}" cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r}"/>`;
+const ar=(p,q,b=0)=>{const m=[(p[0]+q[0])/2,(p[1]+q[1])/2],c=[m[0]-(q[1]-p[1])*b,m[1]+(q[0]-p[0])*b];return`<path class="ar" d="M${f1(p[0])},${f1(p[1])} Q${f1(c[0])},${f1(c[1])} ${f1(q[0])},${f1(q[1])}"/>`};
+const mx=L=>L.map(p=>p.map(q=>[200-q[0],q[1]]));
+const seat=(x1,x2,y,px)=>ln([x1,y],[x2,y],7)+ln([px,y],[px,142],3);
+const pose=(p,c)=>p?`<g class="${c}">${p.L.map(pl).join('')}<circle cx="${f1(p.hd[0])}" cy="${f1(p.hd[1])}" r="8.5"${c=='b'&&p.top?' class="hd"':''}/></g>`:'';
+const TOP=`<ellipse class="tb" cx="100" cy="95" rx="25" ry="9"/>`;
+
+const FIG={
+ 'incline-press':()=>{const c={H:[90,108],t:-140,th:-5,sh:95},a=side({...c,ua:125,fa:-50}),b=side({...c,ua:-50,fa:-50});
+  return{a,b,db:1,m:[[a.W,b.W,.25]],hl:[[b.S,mv(b.S,10,-50)]],eq:pad(mv(b.S,14,-140),b.H,130,8)+seat(86,114,116,100)+ln([52,95],[62,142],3)}},
+ 'incline-machine':()=>{const c={H:[82,108],t:-105,th:0,sh:92},a=side({...c,ua:110,fa:-40}),b=side({...c,ua:-35,fa:-35});
+  return{a,b,grip:1,m:[[[a.W[0]+8,a.W[1]+4],[b.W[0]+4,b.W[1]+12],.2]],hl:[[b.S,mv(b.S,10,-35)]],eq:ln([44,20],[44,142],6)+ln([44,20],[104,20],4)+ln([104,20],b.W,4)+ci([104,20],11,'db')+pad(mv(b.S,8,-105),b.H,165,9)+seat(66,112,115,88)+ln([44,142],[92,142],4)}},
+ 'seated-leg-press':()=>{const c={t:-120,A:[146,84],s:-1,ft:-90,ua:75,fa:25},a=side({...c,H:[104,104]}),b=side({...c,H:[83,97]});
+  return{a,b,m:[[[100,121],[78,114],0]],hl:[[b.H,b.K]],eq:ln([44,106],[128,134],4)+ln([44,106],[44,142],4)+ln([128,134],[128,142],4)+pad(mv(b.S,12,-120),b.H,150,9)+ln(mv(b.H,9,110),mv(mv(b.H,9,110),18,15),7)+ln([154,62],[154,98],6)+ln([157,80],[166,80],4)+ln([166,80],[166,142],5),tx:[[150,52,'اللوحة ثابتة']]}},
+ 'high-row':()=>{const c={H:[80,108],t:-88,th:0,sh:90},a=side({...c,ua:-60,fa:-60}),b=side({...c,ua:115,fa:-25});
+  return{a,b,grip:1,m:[[[a.W[0]+10,a.W[1]+6],[b.W[0]+16,b.W[1]-6],-.2]],hl:[[mv(b.S,10,95),mv(b.S,24,95)]],eq:ln([34,16],[40,142],5)+ln([34,16],a.W,3,'eqa')+ln([34,16],b.W,4)+seat(62,104,114,84)+ln([b.S[0]+14,b.S[1]+4],[b.S[0]+14,b.S[1]+26],8)+ln([b.S[0]+16,b.S[1]+16],[138,82],3)+ln([138,82],[138,142],4)+ci([b.K[0]-10,b.K[1]-10],6,'db')}},
+ 'chest-machine':()=>{const c={H:[82,108],t:-95,th:0,sh:92},a=side({...c,ua:150,fa:0}),b=side({...c,ua:8,fa:0});
+  return{a,b,grip:1,m:[[[a.W[0]+12,a.W[1]-14],[b.W[0]-2,b.W[1]-14],0]],hl:[[b.S,mv(b.S,10,8)]],eq:pad(mv(b.S,16,-95),b.H,175,9)+seat(66,112,115,86)+ln(b.W,[136,122],4)+ln([136,122],[86,139],4)}},
+ 'biceps-machine':()=>{const c={H:[80,108],t:-84,th:0,sh:92,ua:42},a=side({...c,fa:22}),b=side({...c,fa:-85});
+  return{a,b,grip:1,m:[[[a.W[0]+8,a.W[1]-6],[b.W[0]+12,b.W[1]-2],-.3]],hl:[[b.S,b.E]],eq:seat(62,110,115,82)+pad(mv(b.S,10,42),mv(b.E,2,42),132,11,8)+ln(mv(b.E,12,120),[132,142],4)}},
+ 'lateral-machine':()=>({...FIG['side-raises'](),db:0,grip:1}),
+ 'flat-press':()=>{const c={H:[112,104],t:180,th:10,sh:95},a=side({...c,ua:120,fa:-90}),b=side({...c,ua:-90,fa:-90});
+  return{a,b,db:1,m:[[[a.W[0]-12,a.W[1]],[b.W[0]-12,b.W[1]+4],.15]],eq:ln([b.S[0]-16,112],[b.H[0]+12,112],7)+ln([72,112],[72,142],3)+ln([116,112],[116,142],3)}},
+ 'chest-fly':()=>{const A=[[[80,95],[56,97],[56,75]]],B=[[[80,95],[93,76],[95,54]]];
+  return{top:1,a:{L:[...A,...mx(A)],hd:[100,93]},b:{L:[...B,...mx(B)],hd:[100,93],top:1},m:[[[52,72],[90,50],-.35],[[148,72],[110,50],.35]],eq:TOP,tx:[[100,140,'منظر من الأعلى']]}},
+ 'cable-fly':()=>{const A=[[[80,95],[57,101],[35,108]]],B=[[[80,95],[89,73],[96,52]]];
+  return{top:1,a:{L:[...A,...mx(A)],hd:[100,93]},b:{L:[...B,...mx(B)],hd:[100,93],top:1},cab:[[[6,128],[35,108],[96,52]],[[194,128],[165,108],[104,52]]],m:[[[32,100],[88,48],-.35],[[168,100],[112,48],.35]],eq:TOP,tx:[[100,140,'منظر من الأعلى']]}},
+ 'rear-delt':()=>{const A=[[[80,95],[87,72],[95,50]]],B=[[[80,95],[57,97],[35,99]]];
+  return{top:1,a:{L:[...A,...mx(A)],hd:[100,93]},b:{L:[...B,...mx(B)],hd:[100,93],top:1},grip:1,m:[[[90,46],[32,92],.35],[[110,46],[168,92],-.35]],hl:[[[80,95],[70,96]],[[120,95],[130,96]]],eq:TOP,tx:[[100,140,'منظر من الأعلى']]}},
+ 'pallof':()=>{const A=[[[80,95],[90,82],[99,76]],[[120,95],[110,82],[101,76]]],B=[[[80,95],[90,72],[99,52]],[[120,95],[110,72],[101,52]]];
+  return{top:1,a:{L:A,hd:[100,93]},b:{L:B,hd:[100,93],top:1},cab:[[[194,62],[100,76],[100,52]]],m:[[[68,78],[68,52],0]],eq:TOP+ln([186,40],[186,90],6),tx:[[100,128,'الجذع ثابت ولا يلتف'],[100,144,'منظر من الأعلى']]}},
+ 'lat-pulldown':()=>{const c={H:[95,108],t:-100,th:0,sh:90},a=side({...c,ua:-95,fa:-95}),b=side({...c,ua:110,fa:-70});
+  return{a,b,grip:1,cab:[[[86,0],a.W,b.W]],m:[[[a.W[0]+12,a.W[1]+4],[b.W[0]+14,b.W[1]-4],-.2]],hl:[[b.S,mv(b.S,12,-160)]],eq:seat(72,122,114,98)+ln([b.K[0]-18,b.K[1]-9],[b.K[0]+2,b.K[1]-9],7)}},
+ 'machine-row':()=>{const c={H:[80,108],t:-80,th:0,sh:90},a=side({...c,ua:5,fa:5}),b=side({...c,ua:160,fa:10});
+  return{a,b,grip:1,m:[[[a.W[0],a.W[1]-10],[b.W[0]+18,b.W[1]-16],-.15]],hl:[[mv(b.S,10,100),mv(b.S,24,100)]],eq:seat(62,112,114,88)+ln([b.S[0]+12,b.S[1]-4],[b.S[0]+15,b.S[1]+26],8)+ln([b.S[0]+14,b.S[1]+26],[b.S[0]+16,142],3)}},
+ 'db-row':()=>{const c={H:[70,76],t:0,hd:[124,80],K:[70,110],A:[36,110],ft:180,x:[[[112,76],[108,94],[102,111]],[[70,76],[80,108],[76,142],[86,142]]]},a=side({...c,ua:90,fa:90}),b=side({...c,ua:-165,fa:95});
+  return{a,b,db:1,m:[[[a.W[0]+10,a.W[1]],[b.W[0]+8,b.W[1]-26],.25]],hl:[[mv(b.S,8,90),mv(b.S,22,90)]],eq:ln([26,115],[104,115],7)+ln([36,115],[36,142],3)+ln([94,115],[94,142],3)}},
+ 'chest-row':()=>{const c={H:[70,76],t:-40,th:105,sh:100},a=side({...c,ua:90,fa:90}),b=side({...c,ua:160,fa:90});
+  return{a,b,db:1,m:[[[a.W[0]+10,a.W[1]],[b.W[0]-12,b.W[1]-6],.35]],hl:[[mv(b.S,8,130),mv(b.S,22,130)]],eq:pad(mv(b.H,4,140),mv(b.S,8,-40),50,11,11)+ln([100,66],[108,142],4)+ln([84,88],[82,142],4)}},
+ 'shoulder-press':()=>{const c={H:[90,108],t:-95,th:0,sh:90},a=side({...c,ua:100,fa:-90}),b=side({...c,ua:-90,fa:-90});
+  return{a,b,db:1,m:[[[a.W[0]+12,a.W[1]-4],[b.W[0]+12,b.W[1]+6],0]],hl:[[b.S,mv(b.S,8,-90)]],eq:pad(mv(b.S,14,-95),b.H,175,8)+seat(76,122,114,98)}},
+ 'side-raises':()=>{const body=[[[100,32],[100,74]],[[85,35],[115,35]],[[92,74],[108,74]],[[92,74],[90,108],[89,142]],[[108,74],[110,108],[111,142]]],A=[[[85,35],[80.8,58.6],[77,80.3]]],B=[[[85,35],[61,35.8],[39.2,38.9]]];
+  return{a:{L:[...body,...A,...mx(A)],hd:[100,19]},b:{L:[...body,...B,...mx(B)],hd:[100,19]},db:1,dbp:[[39.2,38.9],[160.8,38.9]],dba:[[77,80.3],[123,80.3]],m:[[[70,84],[36,48],-.35],[[130,84],[164,48],.35]],hl:[[[85,35],[74,35.4]],[[115,35],[126,35.4]]],tx:[[100,152,'منظر من الأمام']]}},
+ 'leg-press':()=>{const c={H:[72,114],t:-150,ua:60,fa:0,ft:-135},a=side({...c,th:-80,sh:-5}),b=side({...c,th:-40,sh:-45});
+  return{a,b,m:[[[a.A[0]+14,a.A[1]+12],[b.A[0]+14,b.A[1]+12],0]],hl:[[b.H,b.K]],eq:pad(mv(b.S,10,-150),b.H,120,8)+ln(mv(b.H,8,120),[96,121],7)+ln([60,123],[60,142],3)+ln([92,124],[162,52],2)+ln(mv(a.A,15,45),mv(a.A,15,-135),5,'eqa')+ln(mv(b.A,15,45),mv(b.A,15,-135),5)}},
+ 'hack-squat':()=>{const c={t:-110,ua:70,fa:-120,A:[124,142],s:-1,ft:0},a=side({...c,H:mv([98,80],30,70)}),b=side({...c,H:[98,80]});
+  return{a,b,m:[[[a.H[0]+12,a.H[1]+4],[b.H[0]+14,b.H[1]+2],0]],hl:[[b.H,b.K]],eq:pad(mv(b.S,16,-110),a.H,160,9)+ln([112,142],[150,137],5)}},
+ 'lying-leg-curl':()=>{const c={H:[105,102],t:180,th:0,ua:115,fa:15},a=side({...c,sh:0,ft:90}),b=side({...c,sh:-80,ft:-10});
+  return{a,b,m:[[[a.A[0]+6,a.A[1]-14],[b.A[0]+14,b.A[1]-6],.3]],hl:[[b.H,b.K]],eq:ln([b.S[0]-8,110],[141,110],7)+ln([70,110],[70,142],3)+ln([130,110],[130,142],3)+ci([a.A[0],a.A[1]-8],6,'db')+ci([b.A[0]-8,b.A[1]],6,'db')}},
+ 'seated-leg-curl':()=>{const c={H:[85,104],t:-100,th:0,ua:80,fa:10},a=side({...c,sh:10}),b=side({...c,sh:100});
+  return{a,b,m:[[[a.A[0]+6,a.A[1]+14],[b.A[0]+14,b.A[1]+2],-.3]],hl:[[b.H,b.K]],eq:seat(70,122,111,96)+pad(mv(b.S,8,-100),b.H,170,8)+ln([b.K[0]-18,b.K[1]-9],[b.K[0]+2,b.K[1]-9],7)+ci([a.A[0],a.A[1]+8],6,'db')+ci([b.A[0]-8,b.A[1]],6,'db')}},
+ 'leg-extension':()=>{const c={H:[85,104],t:-100,th:0,ua:80,fa:10},a=side({...c,sh:95,ft:0}),b=side({...c,sh:5,ft:-80});
+  return{a,b,m:[[[a.A[0]+14,a.A[1]-4],[b.A[0]+2,b.A[1]-16],.3]],hl:[[b.H,b.K]],eq:seat(70,122,111,96)+pad(mv(b.S,8,-100),b.H,170,8)+ci([a.A[0]+8,a.A[1]-4],6,'db')+ci([b.A[0]-2,b.A[1]-8],6,'db')}},
+ 'glute-bridge':()=>{const c={S:[50,134],hd:[37,134],A:[136,139],s:-1,E:[72,139],W:[94,140],ft:0},a=side({...c,H:[92,134]}),b=side({...c,H:[88,114]});
+  return{a,b,m:[[[100,136],[100,108],0]],hl:[[mv(b.H,4,170),mv(b.H,10,10)]],eq:''}},
+ 'dead-bug':()=>{const S=[58,134],H=[100,134],arm=[S,[58,110],[58,88]],leg=[H,[100,100],[134,100],[143,100]];
+  return{a:{L:[[S,H],arm,leg],hd:[45,134]},b:{L:[[S,H],arm,leg,[S,[34,131],[12,128]],[H,[134,129],[168,125],[176,121]]],hd:[45,134]},m:[[[50,82],[10,118],-.3],[[146,94],[176,114],.3]],tx:[[100,152,'ذراع ورجل متعاكستان، ثم بدّل']]}},
+ 'plank':()=>{const b=side({S:[62,109],H:[103,118.3],K:[136.1,125.8],A:[169.3,133.3],toe:[166.2,141.8],hd:[49.3,106.1],E:[62,138],W:[38,138]});
+  return{b,eq:ln([40,99],[176,128],2,'gd'),tx:[[120,95,'خط مستقيم']]}},
+ 'side-plank':()=>{const b=side({S:[60,116],H:[101,125.2],K:[134.2,132.6],A:[167.4,140],toe:[167.4,140],hd:[47.3,113.2],E:[60,140],W:[48,140],x:[[[60,116],[80,108],[98,120]]]});
+  return{b,eq:ln([38,104],[176,134],2,'gd'),tx:[[120,100,'الحوض مرفوع']]}},
+ 'tricep-ext':()=>{const c={H:[90,108],t:-115,th:-3,sh:93,ua:-100},a=side({...c,fa:110}),b=side({...c,fa:-100});
+  return{a,b,db:1,m:[[[a.W[0]-10,a.W[1]-6],[b.W[0]-12,b.W[1]+4],-.35]],hl:[[b.S,b.E]],eq:pad(mv(b.S,10,-115),b.H,155,8)+seat(86,116,116,100)}},
+ 'incline-curl':()=>{const c={H:[92,108],t:-125,th:-3,sh:93,ua:95},a=side({...c,fa:95}),b=side({...c,fa:-60});
+  return{a,b,db:1,m:[[[a.W[0]+10,a.W[1]],[b.W[0]+10,b.W[1]+8],.35]],hl:[[b.S,b.E]],eq:pad(mv(b.S,10,-125),b.H,145,8)+seat(88,118,116,102)}},
+ 'alt-curl':()=>{const c={H:[100,74],t:-90,th:90,sh:90,ua:92},a=side({...c,fa:92}),b=side({...c,fa:-75});
+  return{a,b,db:1,m:[[[a.W[0]+10,a.W[1]],[b.W[0]+12,b.W[1]+8],.35]],hl:[[b.S,b.E]]}},
+ 'pushdown':()=>{const c={H:[95,74],t:-80,th:92,sh:88,ua:95},a=side({...c,fa:-35}),b=side({...c,fa:80});
+  return{a,b,grip:1,cab:[[[132,2],a.W,b.W]],m:[[[a.W[0]+12,a.W[1]+6],[b.W[0]+14,b.W[1]],-.3]],hl:[[b.S,b.E]]}}
+};
+const fig=k=>{const f=FIG[k](),vb=f.tx&&f.tx.some(t=>t[1]>145)?160:150;let s=`<svg class="fig" viewBox="0 0 200 ${vb}" role="img" aria-label="رسم توضيحي">`;
+ if(!f.top)s+=ln([8,142],[192,142],2,'gr');
+ s+=(f.eq||'')+pose(f.a,'a');
+ (f.cab||[]).forEach(c=>{if(f.a)s+=ln(c[0],c[1],1.5,'cb');s+=ln(c[0],c[2],1.5,'cb')});
+ s+=pose(f.b,'b');
+ if(f.hl)s+=`<g class="hl">${f.hl.map(pl).join('')}</g>`;
+ if(f.b.top)s+=`<circle class="tb hd" cx="100" cy="93" r="9"/>`;
+ const ends=p=>f.top?p.L.map(l=>l[l.length-1]):[p.W];
+ const dba=f.dba||(f.a?ends(f.a):[]),dbb=f.dbp||ends(f.b);
+ if(f.db){dba.forEach(p=>s+=ci(p,5,'db').replace('class="db"','class="db" opacity=".55"'));dbb.forEach(p=>s+=ci(p,5.5,'db'))}
+ if(f.grip){dba.forEach(p=>s+=ci(p,3.5,'db').replace('class="db"','class="db" opacity=".55"'));dbb.forEach(p=>s+=ci(p,4,'db'))}
+ (f.m||[]).forEach(m=>s+=ar(...m));
+ (f.tx||[]).forEach(t=>s+=`<text x="${t[0]}" y="${t[1]}" text-anchor="middle">${t[2]}</text>`);
+ return s+'</svg>'};
+
+/* ---------- program ---------- */
+const T={ok:['t-ok','كما هو'],w:['t-w','بحذر'],x:['t-x','مستبدَل'],n:['t-n','مضاف']};
+// [status, name, english, sets, figure, slide photo, option, steps, note, gym machine photo]
+const D=[
+ {c:'u',t:'علوي أ',d:'الاثنين',e:[
+  ['ok','صدر مائل على الجهاز','Incline Press – Precor','3 × 8–12','incline-machine','incline-press','<b>جهازك:</b> Precor Incline Press. الذراع الفارغة وزنها 5.5 كغ لكل جهة، فاحسب 11 كغ قبل إضافة الأقراص',['اضبط ارتفاع المقعد حتى تصير المقابض عند أعلى الصدر، والقدمان ثابتتان على الأرض','الظهر والرأس على المسند، وشد بطنك، ثم ادفع للأعلى والأمام دون قفل المرفق','ارجع ببطء في ثانيتين حتى أعلى الصدر'],'<b>انتبه عند تركيب الأقراص:</b> قرّب القرص من جسمك واثنِ ركبتيك، ولا تنحنِ أو تلتف وهو في يدك. ولا تقوّس أسفل الظهر أثناء الدفع.','gym-incline-press'],
+  ['ok','تفتيح الصدر','Pec Fly – MBH','2 × 10–15','chest-fly','chest-fly','<b>جهازك:</b> MBH Pec Fly &amp; Rear Delt، وظهرك على المسند',['اضبط المقعد من المقبض تحته حتى تصير يداك بمستوى الصدر','اضمم الذراعين أمام الصدر بحركة قوس والمرفقان منثنيان قليلًا','ارجع ببطء حتى تشعر بتمدد الصدر'],'لا تبعد ظهرك عن المسند لتضم الوزن.','gym-pec-rear'],
+  ['ok','سحب أمامي','Lat Pulldown – Precor','3 × 8–12','lat-pulldown','lat-pulldown','<b>جهازك:</b> Precor Lat Pulldown',['اضبط المقعد حتى تثبت الوسادة فخذيك، والقدمان على الأرض','اسحب المقابض لأعلى الصدر بإنزال المرفقين نحو الجنب','ارجع ببطء حتى تمتد الذراعان بالكامل'],'لا تمِل بجسمك للخلف لتسحب الوزن. قف لتمسك المقابض إن كانت عالية ثم اجلس، ولا تتمدد بظهرك.','gym-lat-pulldown'],
+  ['ok','تجديف بمسند صدر','Seated Row – Precor','2 × 10–12','machine-row','seated-row','<b>جهازك:</b> Precor Seated Row. فيه مسند للصدر ووزنه بالدبوس دون حمل أقراص',['اضبط المقعد حتى يستند منتصف صدرك على المسند','اسحب المقابض نحو البطن وضمّ لوحي الكتف','أرجع الذراعين للأمام ببطء والصدر على المسند'],'<b>صدرك لا يترك المسند.</b> إن احتجت أن تتأرجح فالوزن ثقيل.','gym-seated-row'],
+  ['w','ضغط أكتاف','Shoulder Press','2 × 10–12','shoulder-press','shoulder-press','<b>اختر:</b> الجهاز (أنصح به) أو الدمبل جالسًا',['اجلس وظهرك ملتصق بالمسند العمودي','ادفع الوزن من مستوى الكتف إلى فوق الرأس','انزل ببطء حتى مستوى الأذن'],'<b>لا تقوّس ظهرك</b> لتدفع وزنًا أثقل. جالسًا فقط، لا واقفًا.'],
+  ['ok','رفرفة جانبية','Lateral Raise – Realleader','2 × 12–15','lateral-machine','side-raises','<b>جهازك:</b> Realleader LD-1004 واقفًا بوزن خفيف. إن أتعبك الوقوف فالدمبل جالسًا',['قف مواجهًا للجهاز، والركبتان مرتخيتان والبطن مشدود','ارفع للجانب حتى مستوى الكتف فقط','انزل ببطء في ثانيتين'],'<b>استخدم وضع الوقوف فقط.</b> الوضع الثاني على اللوحة (منحنٍ للأمام) لا يناسب الديسك.','gym-lateral-raise']]},
+ {c:'l',t:'سفلي أ',d:'الثلاثاء',e:[
+  ['w','ضغط الأرجل جالسًا','Seated Leg Press – Life Fitness','3 × 10–12','seated-leg-press','leg-press','<b>جهازك:</b> Life Fitness Seated Leg Press. المقعد هو الذي يتحرك واللوحة ثابتة',['قبل الجلوس اضبط وضع البداية بحيث لا تنثني الركبة أكثر من 90°','القدمان بعرض الكتفين، والركبتان باتجاه أصابع القدم، وامسك المقبضين','ادفع ببطء حتى تبقى الركبة منثنية قليلًا، ثم ارجع بتحكم'],'<b>أسفل الظهر والحوض ملتصقان بالمسند طوال الوقت.</b> إن ارتفع الحوض أو تكوّر ظهرك في البداية، أبعد المقعد درجة. هذا أهم شيء لديسكك.','gym-leg-press'],
+  ['w','ثني أرجل منبطح','Lying Leg Curl','3 × 10–15','lying-leg-curl','lying-leg-curl','',['انبطح والركبة عند حافة المقعد، والوسادة فوق الكعب','اثنِ الركبتين وارفع الكعبين نحو الأرداف','انزل ببطء دون أن يرتطم الوزن'],'الحوض ملتصق بالمقعد، لا ترفع وسطك. إن آلمك الانبطاح استبدله بالجالس.'],
+  ['x','جسر الأرداف <s>بدل Hip Extension</s>','Glute Bridge','3 × 10–15','glute-bridge','','',['استلقِ والقدمان على الأرض قريبتان من الأرداف','اعصر الأرداف وارفع الحوض حتى يستقيم الخط من الكتف للركبة','ثبّت ثانية ثم انزل ببطء'],'الهايبر إكستنشن يثني الفقرات ويمدها تحت حمل. الجسر يشغّل نفس العضلات والظهر محايد. لا تقوّس في الأعلى.'],
+  ['ok','ترايسبس خلف الرأس','Overhead Tricep Extension','2 × 10–15','tricep-ext','tricep-ext','',['اجلس على مقعد مائل والذراع فوق الرأس','انزل بالدمبل خلف الرأس بثني المرفق فقط','مدّ الذراع للأعلى والعضد ثابت'],'وزن خفيف وظهرك ملتصق بالمسند، لأن رفع الذراع قد يقوّس أسفل الظهر.'],
+  ['ok','بايسبس على مقعد مائل','Incline Biceps Curl','2 × 10–12','incline-curl','incline-curl','',['اجلس على مقعد مائل والذراعان متدليتان','اثنِ المرفق وارفع الدمبل دون أن يتحرك الكتف','انزل حتى تمتد الذراع بالكامل'],''],
+  ['x','دِد بَغ <s>بدل Crunch</s>','Dead Bug','2 × 8 لكل جهة','dead-bug','','',['استلقِ، والذراعان للأعلى والركبتان بزاوية 90°','مدّ ذراعًا والرجل المعاكسة ببطء نحو الأرض','ارجع وبدّل الجهة، وأسفل الظهر ملتصق بالأرض طوال الوقت'],'الكرنش يكرر ثني الفقرات، وهذا ما يدفع الديسك للخلف.'],
+  ['ok','بلانك','Plank','2 × 20–40 ث','plank','plank','',['المرفقان تحت الكتفين تمامًا','شد البطن والأرداف حتى يصير الجسم خطًا مستقيمًا','تنفس طبيعيًا وثبّت'],'لا تترك الوسط يهبط ولا ترفعه للأعلى.']]},
+ {c:'u',t:'علوي ب',d:'الجمعة',e:[
+  ['ok','صدر مستوٍ على الجهاز','Seated Chest Press','3 × 8–12','chest-machine','flat-press','<b>جهازك:</b> جهاز ضغط الصدر بالدبوس (أنصح به، لا تحمل أقراصًا). البديل: Precor Chest Press بالأقراص',['اضبط المقعد حتى تصير المقابض بمستوى منتصف الصدر','الظهر والرأس على المسند، والقدمان ثابتتان، ثم ادفع للأمام دون قفل المرفق','ارجع ببطء في ثانيتين'],'لا تقوّس أسفل الظهر أثناء الدفع. في جهاز Precor احسب 11 كغ قبل الأقراص.','gym-chest-press'],
+  ['x','تفتيح الصدر <s>بدل Cable Fly</s>','Pec Fly – MBH','2 × 12–15','chest-fly','','<b>جهازك:</b> نفس جهاز MBH يوم الاثنين، بوزن أخف وتكرارات أكثر',['ظهرك على المسند واليدان بمستوى الصدر','اضمم الذراعين بحركة قوس وثبّت ثانية','ارجع ببطء في 3 ثوانٍ'],'نفس حركة الكيبل، لكن ظهرك مسنود.','gym-pec-rear'],
+  ['x','تجديف عالٍ <s>بدل One-Arm Dumbbell Row</s>','High Row – Realleader','3 × 8–12','high-row','','<b>جهازك:</b> Realleader High Row LD-1006. فيه مسند للصدر ووسادة تثبت الفخذين',['اضبط المقعد حتى يستند صدرك على المسند، والوسادة فوق الفخذين','اسحب المقابض للأسفل والخلف حتى جانبي الصدر، وضمّ لوحي الكتف','ارجع ببطء حتى تمتد الذراعان والصدر على المسند'],'يشغّل نفس عضلات الظهر دون انحناء ولا التفاف. <b>عند تركيب الأقراص</b> قرّبها من جسمك واثنِ ركبتيك. إن كان مشغولًا فجهاز Precor Seated Row.','gym-high-row'],
+  ['ok','تجديف مسنود على الصدر','Seated Row – Precor','2 × 10–12','machine-row','chest-row','<b>جهازك:</b> Precor Seated Row، نفس جهاز يوم الاثنين',['صدرك على المسند والذراعان ممدودتان','اسحب المرفقين للخلف وضمّ لوحي الكتف ثانية','ارجع ببطء حتى تمتد الذراعان'],'من أفضل تمارين الظهر لحالتك. لا تستبدله بجهاز <b>Low Row</b>، فهو بلا مسند للصدر.','gym-seated-row'],
+  ['ok','رفرفة جانبية','Lateral Raise – Realleader','3 × 12–15','lateral-machine','side-raises','<b>جهازك:</b> Realleader LD-1004 واقفًا بوزن خفيف. إن أتعبك الوقوف فالدمبل جالسًا',['قف مواجهًا للجهاز، والركبتان مرتخيتان والبطن مشدود','ارفع للجانب حتى مستوى الكتف فقط','انزل ببطء في ثانيتين'],'<b>استخدم وضع الوقوف فقط.</b> الوضع الثاني على اللوحة (منحنٍ للأمام) لا يناسب الديسك.','gym-lateral-raise'],
+  ['ok','رفرفة خلفية','Rear Delt – MBH','2 × 12–15','rear-delt','rear-delt','<b>جهازك:</b> MBH Pec Fly &amp; Rear Delt، لكن اجلس ووجهك نحو المسند',['الصدر على المسند والذراعان ممدودتان أمامك','افتح الذراعين للجانب والخلف بحركة قوس','ارجع ببطء'],'وزن خفيف، والصدر لا يترك المسند.','gym-pec-rear']]},
+ {c:'l',t:'سفلي ب',d:'السبت',e:[
+  ['x','ضغط الأرجل الخفيف <s>بدل Hack Squat</s>','Seated Leg Press – Life Fitness','3 × 12–15','seated-leg-press','','<b>جهازك:</b> نفس جهاز يوم الثلاثاء، بوزن أخف بحوالي 15–20%',['نفس ضبط المقعد يوم الثلاثاء، الركبة لا تتجاوز 90°','ادفع بكامل القدم والركبتان باتجاه الأصابع','انزل في 3 ثوانٍ، وادفع في ثانية'],'الهاك يضع الوزن على الكتفين فيضغط على الفقرات من الأعلى، وهنا الحمل يأتي من القدمين والظهر مسنود. <b>أبقِ الحوض ملتصقًا بالمقعد.</b>','gym-leg-press'],
+  ['n','مدّ الركبة','Leg Extension','2 × 12–15','leg-extension','','',['اجلس وظهرك على المسند والوسادة فوق الكاحل','مدّ الركبتين حتى تستقيم الرجل','انزل ببطء'],'أضفته لأن الفخذ الأمامي كان ناقصًا. <b>إن شعرت بشد كهربائي أو تنميل في الرجل</b> عند استقامة الركبة فهذا العصب: أوقف المدّ قبل النهاية، وإن استمر فاحذف التمرين.'],
+  ['ok','ثني أرجل جالس','Seated Leg Curl','3 × 10–15','seated-leg-curl','seated-leg-curl','',['الوسادة العلوية فوق الفخذ، والسفلية تحت الكاحل','اثنِ الركبتين وادفع الكاحل للأسفل والخلف','ارجع ببطء ولا تفرد الركبة بالكامل'],'ظهرك على المسند ولا تنحنِ للأمام. إن ظهر تنميل في الرجل قصّر المدى.'],
+  ['ok','ترايسبس كيبل','Tricep Pushdown','2 × 10–15','pushdown','pushdown','',['قف والمرفقان ملتصقان بالجنب','ادفع الحبل أو البار للأسفل حتى تمتد الذراع','ارجع حتى مستوى الصدر والمرفق ثابت'],''],
+  ['x','بايسبس على الجهاز <s>بدل Alternating Curl</s>','Biceps Curl – Realleader','2 × 10–12','biceps-machine','','<b>جهازك:</b> Realleader Biceps Curl، جالسًا والذراعان على المسند',['اضبط المقعد حتى يصير المرفق بمستوى محور دوران الجهاز','اثنِ المرفقين واسحب المقابض نحو الصدر','ارجع ببطء دون مدّ المرفق بقوة في الأسفل'],'الجلوس يمنع مرجحة الظهر التي تحصل وأنت واقف.','gym-biceps'],
+  ['ok','بلانك جانبي','Side Plank','2 × 20–30 ث لكل جهة','side-plank','side-plank','',['المرفق تحت الكتف والقدمان فوق بعض','ارفع الحوض حتى يستقيم الجسم','ثبّت، ثم بدّل الجهة'],'ابدأ على الركبتين إن صعب.'],
+  ['x','بالوف بريس <s>بدل جهاز الكرنش</s>','Pallof Press','2 × 10 لكل جهة','pallof','','',['قف بجانب الكيبل والمقبض عند منتصف الصدر','ادفع المقبض للأمام وقاوم سحب الكيبل','ثبّت ثانيتين ثم أرجعه'],'يقوّي البطن بمقاومة الدوران والظهر ثابت. أو Bird Dog 2 × 8.']]}
+];
+const Q={'Pec Fly – MBH':'pec fly machine','Rear Delt – MBH':'rear delt machine fly','Lat Pulldown – Precor':'Precor lat pulldown machine','Seated Row – Precor':'Precor seated row machine','Lateral Raise – Realleader':'standing lateral raise machine','Seated Chest Press':'seated chest press machine','High Row – Realleader':'plate loaded high row machine','Biceps Curl – Realleader':'biceps curl machine','Incline Press – Precor':'Precor plate loaded incline press','Seated Leg Press – Life Fitness':'Life Fitness seated leg press','Glute Bridge':'glute bridge','Dead Bug':'dead bug exercise','Pallof Press':'pallof press','Seated Row':'chest supported machine row','One-Arm Dumbbell Row':'one arm dumbbell row bench'};
+const yt=e=>'https://www.youtube.com/results?search_query='+encodeURIComponent((Q[e]||e)+' proper form');
+const NOLOG=new Set(['Glute Bridge','Dead Bug','Plank','Side Plank']);
+const plain=s=>s.replace(/<[^>]+>/g,'');
+const sets=s=>s.replace(/^([\d ×–]+)(.*)$/,(m,a,b)=>`<bdi dir="ltr">${a.trim()}</bdi>${b?`<small>${b}</small>`:''}`);
+const H=(x,t)=>`<div class="ex"><div class="fg">${fig(x[4])}${x[9]?`<button class="pb g" type="button" data-i="img/${x[9]}.jpg" data-t="${plain(x[1])}">صورة الجهاز في ناديك</button>`:''}</div><div><div class="top"><span class="n">${x[1]}</span><span class="tag ${T[x[0]][0]}">${T[x[0]][1]}</span>${x[9]?'<span class="tag t-g">في ناديك</span>':''}<span class="s">${sets(x[3])}</span></div><div class="en">${x[2]}</div>${x[6]?`<p class="op">${x[6]}</p>`:''}<ol class="st">${x[7].map(s=>`<li>${s}</li>`).join('')}</ol>${x[8]?`<p class="note">${x[8]}</p>`:''}<a class="vid" href="${yt(x[2])}" target="_blank" rel="noopener">فيديو الأداء الصحيح</a>${NOLOG.has(x[2])?'':`<details class="lg" data-k="${t}|${x[2]}"></details>`}</div></div>`;
+document.getElementById('plans').innerHTML=D.map(p=>`<article class="plan ${p.c}"><h3>${p.t}<span>${p.d}</span></h3>${p.e.map(x=>H(x,p.t)).join('')}</article>`).join('');
+
+/* ---------- weight log: one entry per exercise per date, kept in this browser ---------- */
+const LK='workout-log-v1',UN={kg:'كغ',lb:'رطل',pin:'رقم الدبوس'};
+const HINT={'Incline Press – Precor':'اكتب مجموع الأقراص على الجهتين + 11 كغ وزن الذراعين.','High Row – Realleader':'اكتب مجموع الأقراص على الجهتين.','Lateral Raise – Realleader':'اكتب مجموع الأقراص على الجهتين.','Overhead Tricep Extension':'اكتب وزن الدمبل.','Incline Biceps Curl':'اكتب وزن الدمبل الواحد.'};
+const EX={};D.forEach(p=>p.e.forEach(x=>{const m=x[3].match(/^(\d+) × (\d+)(?:–(\d+))?/);EX[p.t+'|'+x[2]]={n:+m[1],lo:+m[2],hi:+(m[3]||m[2]),h:HINT[x[2]]||'اكتب الرقم كما هو على الجهاز.'}}));
+const isDate=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&!isNaN(new Date(d+'T12:00'));
+const okE=e=>e&&isDate(e.d)&&e.w>0&&e.w<=1000&&UN[e.u]&&Array.isArray(e.r)&&e.r.length>0&&e.r.length<=6&&e.r.every(n=>Number.isInteger(n)&&n>0&&n<=100);
+const clean=o=>{const c={};for(const k in EX){const l=o&&Array.isArray(o[k])?o[k].filter(okE).map(e=>({d:e.d,w:+e.w,u:e.u,r:e.r,p:!!e.p})):[];if(l.length)c[k]=l.sort((a,b)=>a.d<b.d?-1:1)}return c};
+let LOG={},canSave=true;try{LOG=clean(JSON.parse(localStorage.getItem(LK)||'{}'))}catch(e){canSave=false}
+const persist=()=>{try{localStorage.setItem(LK,JSON.stringify(LOG));canSave=true}catch(e){canSave=false}};
+const num=v=>+String(v).trim().replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫,،]/g,'.')||0;
+const today=()=>{const t=new Date();return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
+const dfm=d=>new Date(d+'T12:00').toLocaleDateString('ar-u-nu-latn',{day:'numeric',month:'short'});
+const wt=e=>e.u=='pin'?`الدبوس ${e.w}`:`${e.w} ${UN[e.u]}`;
+const advise=k=>{const x=EX[k],l=LOG[k]||[],L=l[l.length-1],P=l[l.length-2];
+ if(!L)return['t-n',`ابدأ بوزن خفيف تكمل به ${x.hi} تكرارًا بسهولة.`];
+ const full=e=>e&&e.r.length>=x.n&&e.r.every(n=>n>=x.hi);
+ if(L.p){const s=[...l].reverse().find(e=>!e.p&&e.u==L.u&&e.w<L.w);return['t-x',s?`زاد ألم ظهرك: ارجع إلى ${wt(s)} في المرة القادمة.`:'زاد ألم ظهرك: خفّف الوزن في المرة القادمة، وإن تكرر الألم فاترك التمرين.']}
+ if(full(L)&&full(P)&&!P.p&&P.u==L.u&&P.w==L.w)return['t-ok',`زد الوزن: أصغر درجة متاحة في الجهاز${L.u!='pin'&&L.w>=20?`، حوالي ${Math.round(L.w*1.05*2)/2} ${UN[L.u]}`:''}.`];
+ if(full(L))return['t-ok','ممتاز. كرّر نفس الوزن والتكرارات مرة أخرى، ثم زد الوزن.'];
+ if(L.r.some(n=>n<x.lo))return['t-w',`الوزن ثقيل قليلًا: خفّفه حتى تكمل ${x.lo} تكرارات على الأقل في كل مجموعة.`];
+ return['t-n',L.r.length<x.n&&L.r.every(n=>n>=x.hi)?`نفس الوزن، وأكمل ${x.n} مجموعات عندما تصل إلى الأسبوع 3.`:`نفس الوزن، وزد التكرارات حتى تصل إلى ${x.hi} في كل المجموعات.`]};
+const draw=el=>{const k=el.dataset.k,x=EX[k],l=LOG[k]||[],L=l[l.length-1],a=advise(k);
+ el.innerHTML=`<summary>${L?`<span>آخر مرة: <b>${wt(L)}</b> · ${L.r.join('، ')} تكرار</span>`:'<span>لم تسجّل وزنًا بعد</span>'}<span class="go">سجّل</span></summary>
+<p class="ad ${a[0]}">${a[1]}</p>${L?`<label class="pn"><input type="checkbox" class="pc1"${L.p?' checked':''}>زاد ألم ظهري بعد حصة ${dfm(L.d)}</label>`:''}
+<form novalidate><div class="rw"><label>الوزن<input class="w" name="w" inputmode="decimal" autocomplete="off" value="${L?L.w:''}"></label><label>الوحدة<select name="u">${Object.keys(UN).map(u=>`<option value="${u}"${L&&L.u==u?' selected':''}>${UN[u]}</option>`).join('')}</select></label><label>التاريخ<input type="date" name="d" value="${today()}" max="${today()}"></label></div>
+<div class="rw">${Array.from({length:x.n},(_,i)=>`<label>مجموعة ${i+1}<input class="rp" name="r" inputmode="numeric" autocomplete="off" placeholder="${L&&L.r[i]||x.lo}" aria-label="تكرارات المجموعة ${i+1}"></label>`).join('')}<button class="sv">حفظ</button></div><p class="ht">${x.h} في الخانات الأخرى اكتب عدد التكرارات.</p><p class="er" role="alert"></p></form>
+${l.length?`<table>${[...l].reverse().slice(0,8).map(e=>`<tr><td>${dfm(e.d)}</td><td>${wt(e)}</td><td>${e.r.join('، ')}${e.p?' · ألم':''}</td><td><button type="button" data-del="${e.d}" aria-label="حذف حصة ${dfm(e.d)}">حذف</button></td></tr>`).join('')}</table>`:''}`};
+const bkm=document.getElementById('bkm');
+const bar=m=>{const c=Object.values(LOG).flat().filter(e=>e.d==today()).length;bkm.textContent=m||(canSave?`سجّل وزنك داخل كل تمرين.${c?` سجّلت اليوم: ${c}.`:''} السجل محفوظ على هذا الجهاز فقط.`:'هذا المتصفح لا يسمح بالحفظ، ولن يبقى السجل بعد إغلاق الصفحة. احفظ نسخة قبل الإغلاق.')};
+const drawAll=()=>document.querySelectorAll('.lg').forEach(draw);drawAll();bar();
+const plans=document.getElementById('plans');
+plans.addEventListener('submit',e=>{e.preventDefault();const f=e.target,el=f.closest('.lg'),k=el.dataset.k,er=f.querySelector('.er');
+ const raw=[...f.querySelectorAll('[name=r]')].map(i=>i.value.trim()).filter(Boolean),n={d:f.elements.d.value,w:num(f.elements.w.value),u:f.elements.u.value,r:raw.map(num),p:false};
+ if(!(n.w>0&&n.w<=1000)){er.textContent='اكتب الوزن رقمًا، مثل 40 أو 42.5.';return}
+ if(!isDate(n.d)||n.d>today()){er.textContent='اختر تاريخ اليوم أو تاريخًا سابقًا.';return}
+ if(!okE(n)){er.textContent='اكتب عدد التكرارات لمجموعة واحدة على الأقل، رقمًا صحيحًا.';return}
+ const l=(LOG[k]||[]),o=l.find(q=>q.d==n.d);if(o)n.p=o.p;LOG[k]=l.filter(q=>q.d!=n.d).concat(n).sort((a,b)=>a.d<b.d?-1:1);
+ persist();draw(el);bar();el.querySelector('summary').focus()});
+plans.addEventListener('change',e=>{if(!e.target.matches('.pc1'))return;const el=e.target.closest('.lg'),l=LOG[el.dataset.k];l[l.length-1].p=e.target.checked;persist();draw(el);bar();el.querySelector('.pc1').focus()});
+plans.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b||!confirm('حذف هذه الحصة من السجل؟'))return;const el=b.closest('.lg'),k=el.dataset.k;LOG[k]=LOG[k].filter(q=>q.d!=b.dataset.del);if(!LOG[k].length)delete LOG[k];persist();draw(el);bar();el.querySelector('summary').focus()});
+/* phone: one day at a time, opening on today's workout (or the next one) */
+const WD=[0,0,1,2,2,2,3],tabs=document.getElementById('tabs'),arts=[...plans.children];
+const pick=i=>{arts.forEach((a,j)=>a.classList.toggle('off',j!=i));[...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i))};
+tabs.innerHTML=D.map(p=>`<button type="button" class="${p.c}">${p.d}<small>${p.t}</small></button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick([...tabs.children].indexOf(b));tabs.previousElementSibling.scrollIntoView()});
+pick(WD[new Date().getDay()]);
+document.getElementById('bks').addEventListener('click',async()=>{const fl=new File([JSON.stringify(LOG,null,1)],`workout-log-${today()}.json`,{type:'application/json'});
+ if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[fl]})){try{await navigator.share({files:[fl]});return}catch(e){if(e.name=='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(fl);a.download=fl.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)});
+const bkf=document.getElementById('bkf');document.getElementById('bkr').addEventListener('click',()=>bkf.click());
+bkf.addEventListener('change',async()=>{const f=bkf.files[0];bkf.value='';if(!f)return;let c={};try{c=clean(JSON.parse(await f.text()))}catch(e){}
+ const t=Object.values(c).flat().length;if(!t){bar('لم أجد سجلًا صالحًا في هذا الملف.');return}
+ for(const k in c){const ds=new Set(c[k].map(e=>e.d));LOG[k]=(LOG[k]||[]).filter(e=>!ds.has(e.d)).concat(c[k]).sort((a,b)=>a.d<b.d?-1:1)}persist();drawAll();bar(`تم استرجاع ${t} تسجيلًا.`)});
+
+/* ---------- weekly volume ---------- */
+const V=[['صدر',10,1],['ظهر',10,1],['فخذ أمامي',8,1],['فخذ خلفي',6,1],['أكتاف جانبية',5,0],['أكتاف خلفية',2,0],['أرداف',3,0],['بايسبس',4,0],['ترايسبس',4,0],['بطن وجذع',8,1]];
+document.getElementById('vol').innerHTML=V.map(v=>`<div class="vr"><span>${v[0]}</span><div class="tr"><div class="tz"></div><div class="br${v[2]?'':' lo'}" style="width:${v[1]/14*100}%"></div></div><b>${v[1]}</b></div>`).join('');
+
+if('serviceWorker'in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
+
+const dlg=document.getElementById('zoom');
+document.getElementById('plans').addEventListener('click',e=>{const b=e.target.closest('.pb');if(!b)return;dlg.querySelector('img').src=b.dataset.i;dlg.querySelector('img').alt=dlg.querySelector('p').textContent=b.dataset.t;dlg.showModal()});
+dlg.addEventListener('click',()=>dlg.close());
+addEventListener('claude:export',e=>e.detail.setRows('#plans',D.flatMap(p=>p.e.map(x=>({'اليوم':p.d+' – '+p.t,'التمرين':plain(x[1]),'English':x[2],'المجموعات':x[3],'الحالة':T[x[0]][1],'الخيار':plain(x[6]),'الخطوات':x[7].join(' / '),'ملاحظة':plain(x[8])})))));
+}
+</script>
+</body>
+</html>
